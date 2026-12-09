@@ -144,7 +144,7 @@
         fetch('words.json')
             .then(response => response.json())
             .then(data => {
-                allWords = data;
+                allWords = data.words;
                 renderWords(allWords);
             });
 
@@ -210,11 +210,100 @@
                 renderWords(allWords); // 重新渲染数据
             }
         }
-    </script>
-</body>
-</html>
+        <script>
+        let allWords = [];
+        let sociologyData = []; // 给社会学建个大仓库
+        
+        // 读取 JSON 数据
+        fetch('words.json')
+            .then(response => response.json())
+            .then(data => {
+                allWords = data.words; // 拿词汇柜里的数据
+                sociologyData = data.sociology; // 拿社会学柜里的数据
+                renderWords(allWords); // 默认先显示词汇
+            });
+
+        // 渲染单词卡片
+        function renderWords(wordsToRender) {
+            const wordList = document.getElementById('word-list');
+            wordList.innerHTML = ''; // 清空原有内容
+            
+            wordsToRender.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'word-card';
+                div.innerHTML = `<div class="word-title">${item.word}</div><div class="word-meaning">${item.meaning}</div>`;
+                div.onclick = () => openModal(item);
+                wordList.appendChild(div);
+            });
+        }
+
+        // 渲染社会学卡片（跟单词卡片长得一样，但内容不同）
+        function renderSociology(socioToRender) {
+            const wordList = document.getElementById('word-list');
+            wordList.innerHTML = ''; 
+            
+            socioToRender.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'word-card';
+                // 这里我们把标题和内容放进卡片里，社会学卡片的标题叫 title
+                div.innerHTML = `<div class="word-title">${item.title}</div><div class="word-meaning">${item.content}</div>`;
+                // 点击社会学卡片，暂时不用弹窗，直接显示全文，或者可以等以后再完善
+                wordList.appendChild(div);
+            });
+        }
+
+        // 弹窗逻辑
+        const modal = document.getElementById('modal');
+        const modalWord = document.getElementById('modal-word');
+        const noteInput = document.getElementById('note-input');
+        let currentItem = null;
+
+        function openModal(item) {
+            currentItem = item;
+            modalWord.innerText = item.word;
+            
+            const savedNote = localStorage.getItem('note_' + item.word);
+            noteInput.value = savedNote ? savedNote : "";
+            
+            modal.style.display = 'flex';
+        }
+
+        // 发音功能
+        document.getElementById('play-audio').onclick = () => {
+            if(!currentItem) return;
+            const utterance = new SpeechSynthesisUtterance(currentItem.word);
+            utterance.lang = 'en-US';
+            window.speechSynthesis.speak(utterance);
         };
 
+        // 保存笔记
+        document.getElementById('save-btn').onclick = () => {
+            if(!currentItem) return;
+            localStorage.setItem('note_' + currentItem.word, noteInput.value);
+            alert('笔记保存成功！');
+        };
+
+        // 关闭弹窗
+        document.getElementById('close-btn').onclick = () => {
+            modal.style.display = 'none';
+        };
+
+        // 左侧导航点击事件
+        function loadChapter(chapterName) {
+            const title = document.getElementById('page-title');
+            
+            // 改变左侧高亮状态
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            // 这里的 event.target 在某些浏览器可能有问题，咱们换个更稳妥的写法
+            event.currentTarget.classList.add('active');
+            
+            if (chapterName === '雅思词汇') {
+                title.innerText = '第1章 · 饮食健康';
+                renderWords(allWords); // 重新渲染单词数据
+            } else if (chapterName === '社会学知识库') {
+                title.innerText = '费孝通 · 《生育制度》';
+                renderSociology(sociologyData); // 渲染社会学数据
+            }
     </script>
 </body>
 </html>
