@@ -295,7 +295,6 @@
             // 改变左侧高亮状态
             document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
             // 这里的 event.target 在某些浏览器可能有问题，咱们换个更稳妥的写法
-            event.currentTarget.classList.add('active');
             
             if (chapterName === '雅思词汇') {
                 title.innerText = '第1章 · 饮食健康';
