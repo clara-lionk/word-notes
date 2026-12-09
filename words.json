@@ -1,4 +1,12 @@
-[
-  { "word": "buffet", "meaning": "自助餐" },
-  { "word": "refreshment", "meaning": "下午茶" }
-]
+{
+  "words": [
+    { "word": "buffet", "meaning": "自助餐" },
+    { "word": "refreshment", "meaning": "下午茶" }
+  ],
+  "sociology": [
+    { 
+      "title": "生育制度", 
+      "content": "第一章核心：生育不是纯生物学本能，而是社会为了种族绵续，通过文化制度强加给个人的任务。反本能，抗拒剥削，是正常的。" 
+    }
+  ]
+}
