@@ -231,7 +231,7 @@
             wordsToRender.forEach((item, index) => {
                 const div = document.createElement('div');
                 div.className = 'word-card';
-                div.innerHTML = `<div class="word-title">${item.word}</div><div class="word-meaning">${item.meaning}</div>`;
+                div.innerHTML = `<div class="word-title">${item.word}</div>;<div class="word-meaning">${item.meaning}</div>`;
                 div.onclick = () => openModal(item);
                 wordList.appendChild(div);
             });
