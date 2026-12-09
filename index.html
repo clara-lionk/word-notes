@@ -48,23 +48,21 @@
     </div>
 
     <script>
-        // 第一步：定义我们的第一个单词数据
-               const words = [
-            { word: "buffet", meaning: "自助餐" },
-            { word: "refreshment", meaning: "下午茶" }
-        ];
-        // 第二步：把单词渲染到页面上
-        const wordList = document.getElementById('word-list');
-        words.forEach((item, index) => {
-            const div = document.createElement('div');
-            div.className = 'word-card';
-            div.innerHTML = `<div class="word-title">${item.word}</div><div>${item.meaning}</div>`;
-            
-            // 点击卡片，打开弹窗
-            div.onclick = () => openModal(index);
-            wordList.appendChild(div);
-        });
-
+        // 第一步：去读取那个叫 words.json 的文件
+        fetch('words.json')
+            .then(response => response.json())
+            .then(data => {
+                // 第二步：把读取到的单词渲染到页面上
+                const wordList = document.getElementById('word-list');
+                data.forEach((item, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'word-card';
+                    div.innerHTML = `<div class="word-title">${item.word}</div><div>${item.meaning}</div>`;
+                    
+                    div.onclick = () => openModal(index);
+                    wordList.appendChild(div);
+                });
+            });
         // 第三步：弹窗的逻辑
         const modal = document.getElementById('modal');
         const modalWord = document.getElementById('modal-word');
