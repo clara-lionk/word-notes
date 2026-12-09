@@ -1,10 +1,110 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
-    <title>我的英语词汇库</title>
+    <meta charset="UTF-8">
+    <title>大别墅 · 背单词</title>
+    <style>
+        /* 这里先简单弄个样式，让卡片好看点 */
+        body { font-family: sans-serif; padding: 20px; background-color: #f9f9f9; }
+        .word-card { 
+            background: white; padding: 20px; margin: 10px 0; 
+            border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+            cursor: pointer; transition: 0.2s;
+        }
+        .word-card:hover { transform: translateY(-2px); }
+        .word-title { font-size: 24px; font-weight: bold; color: #333; }
+        
+        /* 弹窗的样式 */
+        #modal {
+            display: none; /* 默认隐藏 */
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background: white; padding: 30px; border-radius: 10px; width: 400px;
+        }
+        textarea { width: 100%; height: 100px; margin-top: 10px; padding: 10px; box-sizing: border-box; }
+        button { margin-top: 10px; padding: 8px 16px; cursor: pointer; }
+    </style>
 </head>
 <body>
-    <h1>Hello, Clara!</h1>
-    <p>这是我的第一个云端网页。</p>
+
+    <h1>第1章 · 时间与存在</h1>
+    <div id="word-list"></div>
+
+    <!-- 这是弹出的窗口 -->
+    <div id="modal">
+        <div class="modal-content">
+            <h2 id="modal-word">单词</h2>
+            <button id="play-audio">🔊 播放发音</button>
+            
+            <p>我的批注：</p>
+            <textarea id="note-input" placeholder="在这里输入讲解备注..."></textarea>
+            
+            <br>
+            <button id="save-btn">保存笔记</button>
+            <button id="close-btn">关闭</button>
+        </div>
+    </div>
+
+    <script>
+        // 第一步：定义我们的第一个单词数据
+        const words = [
+            { word: "atmosphere", meaning: "大气层，大气圈；气氛" }
+        ];
+
+        // 第二步：把单词渲染到页面上
+        const wordList = document.getElementById('word-list');
+        words.forEach((item, index) => {
+            const div = document.createElement('div');
+            div.className = 'word-card';
+            div.innerHTML = `<div class="word-title">${item.word}</div><div>${item.meaning}</div>`;
+            
+            // 点击卡片，打开弹窗
+            div.onclick = () => openModal(index);
+            wordList.appendChild(div);
+        });
+
+        // 第三步：弹窗的逻辑
+        const modal = document.getElementById('modal');
+        const modalWord = document.getElementById('modal-word');
+        const noteInput = document.getElementById('note-input');
+        let currentWordIndex = 0; // 记录当前点开的是哪个单词
+
+        function openModal(index) {
+            currentWordIndex = index;
+            const item = words[index];
+            modalWord.innerText = item.word;
+            
+            // 核心：去本地存储里找有没有存过这个单词的笔记
+            const savedNote = localStorage.getItem('note_' + item.word);
+            noteInput.value = savedNote ? savedNote : ""; // 有就显示，没有就空着
+            
+            modal.style.display = 'flex'; // 显示弹窗
+        }
+
+        // 第四步：发音功能（调用浏览器自带的语音引擎）
+        document.getElementById('play-audio').onclick = () => {
+            const text = words[currentWordIndex].word;
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US'; // 设置美式发音
+            window.speechSynthesis.speak(utterance);
+        };
+
+        // 第五步：保存笔记功能
+        document.getElementById('save-btn').onclick = () => {
+            const word = words[currentWordIndex].word;
+            const note = noteInput.value;
+            // 把笔记存到浏览器里
+            localStorage.setItem('note_' + word, note);
+            alert('笔记保存成功！');
+        };
+
+        // 第六步：关闭弹窗
+        document.getElementById('close-btn').onclick = () => {
+            modal.style.display = 'none';
+        };
+
+    </script>
 </body>
 </html>
