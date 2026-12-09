@@ -4,104 +4,69 @@
     <meta charset="UTF-8">
     <title>大别墅 · 知识库</title>
     <style>
-        /* 重置默认样式 */
+        /* 基础重置 */
         body, html {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-            font-family: sans-serif;
+            margin: 0; padding: 0; height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             background-color: #f4f6f8;
         }
         
-        /* 大平层外框：网格布局（左边固定宽度，右边自适应） */
-        .app-container {
-            display: flex;
-            height: 100vh;
-        }
+        /* 大平层左右布局 */
+        .app-container { display: flex; height: 100vh; }
 
         /* 左侧导航栏 */
         .sidebar {
-            width: 260px;
-            background-color: #ffffff;
-            border-right: 1px solid #e0e0e0;
-            padding: 20px 0;
-            display: flex;
-            flex-direction: column;
+            width: 260px; background-color: #ffffff;
+            border-right: 1px solid #e0e0e0; padding: 20px 0;
+            display: flex; flex-direction: column;
         }
-
-        .sidebar h2 {
-            padding: 0 20px;
-            font-size: 18px;
-            color: #333;
-            margin-bottom: 15px;
-        }
-
-        /* 导航按钮 */
+        .sidebar h2 { padding: 0 20px; font-size: 18px; color: #333; margin-bottom: 15px; }
+        
         .nav-item {
-            padding: 12px 20px;
-            cursor: pointer;
-            color: #555;
-            font-size: 15px;
-            transition: background 0.2s;
+            padding: 12px 20px; cursor: pointer; color: #555;
+            font-size: 15px; transition: background 0.2s; border-right: 3px solid transparent;
         }
-
-        .nav-item:hover {
-            background-color: #f0f4ff;
-            color: #1a73e8;
-        }
-
+        .nav-item:hover { background-color: #f0f4ff; color: #1a73e8; }
         .nav-item.active {
-            background-color: #e8f0fe;
-            color: #1a73e8;
-            font-weight: bold;
-            border-right: 3px solid #1a73e8;
+            background-color: #e8f0fe; color: #1a73e8;
+            font-weight: bold; border-right: 3px solid #1a73e8;
         }
 
         /* 右侧内容区 */
-        .main-content {
-            flex: 1;
-            padding: 40px;
-            overflow-y: auto;
-        }
+        .main-content { flex: 1; padding: 40px; overflow-y: auto; }
+        .main-content h1 { font-size: 24px; color: #222; margin-top: 0; margin-bottom: 20px; }
 
-        .main-content h1 {
-            font-size: 24px;
-            color: #222;
-            margin-top: 0;
-            margin-bottom: 20px;
-        }
-
-        /* 单词卡片容器 */
+        /* 卡片网格 */
         .word-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 15px;
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px;
         }
-
-        /* 单词卡片 */
         .word-card { 
-            background: white; padding: 20px; 
-            border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); 
-            cursor: pointer; transition: 0.2s;
+            background: white; padding: 20px; border-radius: 8px; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); cursor: pointer; transition: 0.2s;
         }
         .word-card:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
         .word-title { font-size: 20px; font-weight: bold; color: #333; margin-bottom: 5px;}
         .word-meaning { font-size: 14px; color: #666; }
 
-        /* 弹窗的样式 */
+        /* 弹窗 */
         #modal {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.5); justify-content: center; align-items: center;
-            z-index: 1000;
+            background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 1000;
         }
-        .modal-content {
-            background: white; padding: 30px; border-radius: 10px; width: 400px;
-        }
+        .modal-content { background: white; padding: 30px; border-radius: 10px; width: 400px; }
         .modal-content h2 { margin-top: 0; }
-        textarea { width: 100%; height: 100px; margin-top: 10px; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 5px;}
-        button { margin-top: 15px; padding: 8px 16px; cursor: pointer; border: none; border-radius: 5px;}
+        textarea { 
+            width: 100%; height: 100px; margin-top: 10px; padding: 10px; 
+            box-sizing: border-box; border: 1px solid #ccc; border-radius: 5px; resize: vertical;
+        }
+        button { 
+            margin-top: 15px; padding: 8px 16px; cursor: pointer; 
+            border: none; border-radius: 5px; font-size: 14px;
+        }
         .btn-primary { background-color: #1a73e8; color: white; }
-        .btn-secondary { background-color: #eee; color: #333; margin-left: 10px;}
+        .btn-primary:hover { background-color: #1557b0; }
+        .btn-secondary { background-color: #eee; color: #333; margin-left: 10px; }
+        .btn-secondary:hover { background-color: #ddd; }
     </style>
 </head>
 <body>
@@ -110,14 +75,14 @@
         <!-- 左侧导航 -->
         <div class="sidebar">
             <h2>大别墅目录</h2>
-            <!-- 咱们先写死两个目录，以后可以通过 JSON 动态生成 -->
-            <div class="nav-item active" onclick="loadChapter('雅思词汇')">📖 雅思词汇</div>
-            <div class="nav-item" onclick="loadChapter('社会学知识库')">🧠 社会学知识库</div>
+            <!-- 这里的 active 类代表默认选中 -->
+            <div class="nav-item active" onclick="loadChapter('雅思词汇', this)">📖 雅思词汇</div>
+            <div class="nav-item" onclick="loadChapter('社会学知识库', this)">🧠 社会学知识库</div>
         </div>
 
         <!-- 右侧内容 -->
         <div class="main-content">
-            <h1 id="page-title">第1章 · 饮食健康</h1>
+            <h1 id="page-title">雅思词汇 · 饮食健康</h1>
             <div class="word-grid" id="word-list"></div>
         </div>
     </div>
@@ -139,21 +104,24 @@
 
     <script>
         let allWords = [];
+        let sociologyData = [];
         
-        // 读取 JSON 数据
+        // 1. 读取 JSON 数据
         fetch('words.json')
             .then(response => response.json())
             .then(data => {
                 allWords = data.words;
-                renderWords(allWords);
-            });
+                sociologyData = data.sociology;
+                renderWords(allWords); // 默认先渲染单词
+            })
+            .catch(error => console.error('读取数据失败:', error));
 
-        // 渲染卡片
+        // 2. 渲染词汇卡片
         function renderWords(wordsToRender) {
             const wordList = document.getElementById('word-list');
-            wordList.innerHTML = ''; // 清空原有内容
+            wordList.innerHTML = ''; // 清空原内容
             
-            wordsToRender.forEach((item, index) => {
+            wordsToRender.forEach((item) => {
                 const div = document.createElement('div');
                 div.className = 'word-card';
                 div.innerHTML = `<div class="word-title">${item.word}</div><div class="word-meaning">${item.meaning}</div>`;
@@ -162,97 +130,39 @@
             });
         }
 
-        // 弹窗逻辑
-        const modal = document.getElementById('modal');
-        const modalWord = document.getElementById('modal-word');
-        const noteInput = document.getElementById('note-input');
-        let currentItem = null;
-
-        function openModal(item) {
-            currentItem = item;
-            modalWord.innerText = item.word;
-            
-            const savedNote = localStorage.getItem('note_' + item.word);
-            noteInput.value = savedNote ? savedNote : "";
-            
-            modal.style.display = 'flex';
-        }
-
-        // 发音功能
-        document.getElementById('play-audio').onclick = () => {
-            if(!currentItem) return;
-            const utterance = new SpeechSynthesisUtterance(currentItem.word);
-            utterance.lang = 'en-US';
-            window.speechSynthesis.speak(utterance);
-        };
-
-        // 保存笔记
-        document.getElementById('save-btn').onclick = () => {
-            if(!currentItem) return;
-            localStorage.setItem('note_' + currentItem.word, noteInput.value);
-            alert('笔记保存成功！');
-        };
-
-        // 关闭弹窗
-        document.getElementById('close-btn').onclick = () => {
-            modal.style.display = 'none';
-        };
-
-        // 左侧导航点击事件（预留接口）
-        function loadChapter(chapterName) {
-            const title = document.getElementById('page-title');
-            // 改变左侧高亮状态
-            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-            event.target.classList.add('active');
-            
-            if (chapterName === '雅思词汇') {
-                title.innerText = '第1章 · 时间与存在';
-                renderWords(allWords); // 重新渲染数据
-            }
-        }
-        <script>
-        let allWords = [];
-        let sociologyData = []; // 给社会学建个大仓库
-        
-        // 读取 JSON 数据
-        fetch('words.json')
-            .then(response => response.json())
-            .then(data => {
-                allWords = data.words; // 拿词汇柜里的数据
-                sociologyData = data.sociology; // 拿社会学柜里的数据
-                renderWords(allWords); // 默认先显示词汇
-            });
-
-        // 渲染单词卡片
-        function renderWords(wordsToRender) {
-            const wordList = document.getElementById('word-list');
-            wordList.innerHTML = ''; // 清空原有内容
-            
-            wordsToRender.forEach((item, index) => {
-                const div = document.createElement('div');
-                div.className = 'word-card';
-                div.innerHTML = `<div class="word-title">${item.word}</div>;<div class="word-meaning">${item.meaning}</div>`;
-                div.onclick = () => openModal(item);
-                wordList.appendChild(div);
-            });
-        }
-
-        // 渲染社会学卡片（跟单词卡片长得一样，但内容不同）
+        // 3. 渲染社会学卡片
         function renderSociology(socioToRender) {
             const wordList = document.getElementById('word-list');
             wordList.innerHTML = ''; 
             
-            socioToRender.forEach((item, index) => {
+            socioToRender.forEach((item) => {
                 const div = document.createElement('div');
                 div.className = 'word-card';
-                // 这里我们把标题和内容放进卡片里，社会学卡片的标题叫 title
                 div.innerHTML = `<div class="word-title">${item.title}</div><div class="word-meaning">${item.content}</div>`;
-                // 点击社会学卡片，暂时不用弹窗，直接显示全文，或者可以等以后再完善
                 wordList.appendChild(div);
             });
         }
 
-        // 弹窗逻辑
+        // 4. 左侧导航点击事件
+        function loadChapter(chapterName, element) {
+            const title = document.getElementById('page-title');
+            
+            // 处理左侧导航的高亮状态
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(el => el.classList.remove('active'));
+            element.classList.add('active'); // 直接通过传进来的 element 搞定，不用 event！
+            
+            // 根据点击的内容切换右侧
+            if (chapterName === '雅思词汇') {
+                title.innerText = '雅思词汇 · 饮食健康';
+                renderWords(allWords);
+            } else if (chapterName === '社会学知识库') {
+                title.innerText = '社会学 · 费孝通《生育制度》';
+                renderSociology(sociologyData);
+            }
+        }
+
+        // 5. 弹窗与发音逻辑
         const modal = document.getElementById('modal');
         const modalWord = document.getElementById('modal-word');
         const noteInput = document.getElementById('note-input');
@@ -268,7 +178,6 @@
             modal.style.display = 'flex';
         }
 
-        // 发音功能
         document.getElementById('play-audio').onclick = () => {
             if(!currentItem) return;
             const utterance = new SpeechSynthesisUtterance(currentItem.word);
@@ -276,33 +185,15 @@
             window.speechSynthesis.speak(utterance);
         };
 
-        // 保存笔记
         document.getElementById('save-btn').onclick = () => {
             if(!currentItem) return;
             localStorage.setItem('note_' + currentItem.word, noteInput.value);
             alert('笔记保存成功！');
         };
 
-        // 关闭弹窗
         document.getElementById('close-btn').onclick = () => {
             modal.style.display = 'none';
         };
-
-        // 左侧导航点击事件
-        function loadChapter(chapterName) {
-            const title = document.getElementById('page-title');
-            
-            // 改变左侧高亮状态
-            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-            // 这里的 event.target 在某些浏览器可能有问题，咱们换个更稳妥的写法
-            
-            if (chapterName === '雅思词汇') {
-                title.innerText = '第1章 · 饮食健康';
-                renderWords(allWords); // 重新渲染单词数据
-            } else if (chapterName === '社会学知识库') {
-                title.innerText = '费孝通 · 《生育制度》';
-                renderSociology(sociologyData); // 渲染社会学数据
-            }
     </script>
 </body>
 </html>
